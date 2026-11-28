@@ -30,7 +30,6 @@ Users should be able to:
 ### Screenshot
 
 ![](./public/desktop-screenshot.png)
-![](./public/mobile-screenshot.png)
 
 ### Links
 
