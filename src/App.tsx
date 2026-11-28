@@ -1,9 +1,13 @@
 import Header from "./components/Header";
+import Product from "./components/ProductImg";
 
 const App = () => {
   return (
     <>
       <Header />
+      <div className="product-container flex w-[70svw]">
+        <Product />
+      </div>
     </>
   );
 };
