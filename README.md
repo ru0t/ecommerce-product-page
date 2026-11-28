@@ -35,7 +35,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [https://github.com/ru0t/ecommerce-product-page]
-- Live Site URL: [Add live site URL here]
+- Live Site URL: [https://ru0t.github.io/ecommerce-product-page/]
 
 ## My process
 
