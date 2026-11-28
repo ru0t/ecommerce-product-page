@@ -1,10 +1,15 @@
+import { useState } from "react";
+
 import logo from "../assets/logo.svg";
 import iconCart from "../assets/icon-cart.svg";
 import avatar from "../assets/image-avatar.png";
 
+import Cart from "./CartCard";
+
 const Header = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
-    <div className="header-container flex w-[80svw] items-center justify-between border-b pt-8 pb-8 border-grayish-blue">
+    <div className="header-container flex w-[80svw] items-center justify-between border-b pt-8 pb-8 border-grayish-blue relative">
       <div className="left-nav flex items-center gap-20">
         <img src={logo} alt="Logo" />
         <nav>
@@ -28,9 +33,14 @@ const Header = () => {
         </nav>
       </div>
       <div className="right-nav flex items-center gap-15">
-        <img src={iconCart} alt="icon cart" />
+        <button onClick={() => setIsOpen(!isOpen)}>
+          <img src={iconCart} alt="icon cart" />
+        </button>
+
         <img src={avatar} alt="" className="w-14" />
       </div>
+
+      {isOpen && <Cart />}
     </div>
   );
 };
