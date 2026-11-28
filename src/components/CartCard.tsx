@@ -10,22 +10,27 @@ type CartProps = {
 const Cart = ({ numItems, addCart, setNumItems }: CartProps) => {
   return (
     <>
-      <div className="absolute right-0 top-full mt-2 z-50 bg-white w-100 shadow-lg">
+      <div className="cart-popover absolute right-0 top-full mt-2 z-50 bg-white w-100 shadow-lg">
         <p className="mx-2 my-4">Cart</p>
         <hr className="text-grayish-blue" />
-        <div className="flex px-8 flex-col gap-5 py-6">
+        <div className="cart-content flex px-8 flex-col gap-5 py-6">
           {(!addCart || numItems === 0) && <p>Your cart is empty.</p>}
           {addCart && numItems > 0 && (
             <>
-              <div className="flex justify-between items-center">
-                <img src={productImage} alt="" className="w-12 rounded-sm" />
-                <div className="flex flex-col">
+              <div className="cart-item flex justify-between items-center">
+                <img
+                  src={productImage}
+                  alt=""
+                  className="cart-item-image w-12 rounded-sm"
+                />
+                <div className="cart-item-details flex flex-col">
                   <p>Fall Limited Edition Sneakers</p>
                   <p>
-                    $125.000 x {numItems} <span>{`$${numItems * 125}.00`}</span>
+                    $125.000 x {numItems}{" "}
+                    <span className="font-bold">{`$${numItems * 125}.00`}</span>
                   </p>
                 </div>
-                <button>
+                <button className="cart-delete">
                   <img
                     src={iconDelete}
                     alt=""
@@ -34,7 +39,9 @@ const Cart = ({ numItems, addCart, setNumItems }: CartProps) => {
                   />
                 </button>
               </div>
-              <button className="bg-orange py-3 rounded-lg">Checkout</button>
+              <button className="cart-checkout bg-orange py-3 rounded-lg">
+                Checkout
+              </button>
             </>
           )}
         </div>
