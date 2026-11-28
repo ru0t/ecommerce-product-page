@@ -6,7 +6,13 @@ import avatar from "../assets/image-avatar.png";
 
 import Cart from "./CartCard";
 
-const Header = () => {
+type HeaderProps = {
+  numItems: number;
+  addCart: boolean;
+  setNumItems: React.Dispatch<React.SetStateAction<number>>;
+};
+
+const Header = ({ numItems, addCart, setNumItems }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
     <div className="header-container flex w-[80svw] items-center justify-between border-b pt-8 pb-8 border-grayish-blue relative">
@@ -33,14 +39,21 @@ const Header = () => {
         </nav>
       </div>
       <div className="right-nav flex items-center gap-15">
-        <button onClick={() => setIsOpen(!isOpen)}>
+        <button className="relative" onClick={() => setIsOpen(!isOpen)}>
           <img src={iconCart} alt="icon cart" />
+          {numItems > 0 && addCart && (
+            <span className="absolute bottom-[70%] rounded-full bg-orange text-[10px] px-2">
+              {numItems}
+            </span>
+          )}
         </button>
 
         <img src={avatar} alt="" className="w-14" />
       </div>
 
-      {isOpen && <Cart />}
+      {isOpen && (
+        <Cart numItems={numItems} addCart={addCart} setNumItems={setNumItems} />
+      )}
     </div>
   );
 };

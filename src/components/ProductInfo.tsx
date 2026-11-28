@@ -5,9 +5,10 @@ import iconPlus from "../assets/icon-plus.svg";
 type InfoProps = {
   numItems: number;
   setNumItems: React.Dispatch<React.SetStateAction<number>>;
+  setAddCart: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const Info = ({ numItems, setNumItems }: InfoProps) => {
+const Info = ({ numItems, setNumItems, setAddCart }: InfoProps) => {
   return (
     <>
       <div className="flex flex-col w-[50%]">
@@ -45,7 +46,10 @@ const Info = ({ numItems, setNumItems }: InfoProps) => {
               <img src={iconPlus} alt="" />
             </button>
           </div>
-          <button className="flex items-center justify-center w-[60%] bg-orange gap-4 rounded-lg">
+          <button
+            className="flex items-center justify-center w-[60%] bg-orange gap-4 rounded-lg hover:bg-orange-600 active:bg-orange-700"
+            onClick={() => setAddCart(true)}
+          >
             <img src={iconCart} alt="" />
             <p>Add to cart</p>
           </button>
