@@ -20,7 +20,7 @@ const Product = () => {
   const [selectedImage, setSelectedImage] = useState(0);
 
   return (
-    <div className="flex flex-col gap-8 w-[50%]">
+    <div className="flex flex-col gap-8 w-[40%]">
       <div className="featured-image">
         <img
           src={images[selectedImage].image}
@@ -29,14 +29,14 @@ const Product = () => {
         />
       </div>
 
-      <div className="thumbnails flex justify-between">
+      <div className="thumbnails flex w-full gap-4">
         {images.map((image, index) => (
           <img
             src={image.thumbnail}
             key={index}
-            alt="different angles of the sneaker"
+            alt={`View product image ${index + 1}`}
             onClick={() => setSelectedImage(index)}
-            className="rounded-xl w-28"
+            className="min-w-0 flex-1 aspect-square rounded-xl object-cover cursor-pointer"
           />
         ))}
       </div>

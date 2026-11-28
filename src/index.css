@@ -1,11 +1,13 @@
-@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap");
 
+@import "tailwindcss";
+
 @theme {
-  --color-blue: hsl(220, 13%, 13%);
+  --color-dark-blue: hsl(220, 13%, 13%);
   --color-dark-grayish-blue: hsl(219, 9%, 45%);
   --color-grayish-blue: hsl(220, 14%, 75%);
   --color-light-grayish-blue: hsl(223, 64%, 98%);
+  --color-orange: hsl(26, 100%, 55%);
 }
 
 body {
@@ -16,8 +18,9 @@ body {
   display: flex;
   align-items: center;
   flex-direction: column;
+  min-height: 100vh;
 }
 
-ul {
-  color: var(--dark-grayish-blue);
+button {
+  cursor: pointer;
 }
