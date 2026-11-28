@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap");
+
+@theme {
+  --color-blue: hsl(220, 13%, 13%);
+  --color-dark-grayish-blue: hsl(219, 9%, 45%);
+  --color-grayish-blue: hsl(220, 14%, 75%);
+  --color-light-grayish-blue: hsl(223, 64%, 98%);
+}
+
+body {
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+}
+
+ul {
+  color: var(--dark-grayish-blue);
+}
