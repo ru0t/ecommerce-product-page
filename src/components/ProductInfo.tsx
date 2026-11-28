@@ -2,7 +2,12 @@ import iconCart from "../assets/icon-cart.svg";
 import iconMinus from "../assets/icon-minus.svg";
 import iconPlus from "../assets/icon-plus.svg";
 
-const Info = () => {
+type InfoProps = {
+  numItems: number;
+  setNumItems: React.Dispatch<React.SetStateAction<number>>;
+};
+
+const Info = ({ numItems, setNumItems }: InfoProps) => {
   return (
     <>
       <div className="flex flex-col w-[50%]">
@@ -26,11 +31,17 @@ const Info = () => {
         </p>
         <div className="flex w-full gap-4">
           <div className="flex items-center justify-between w-[40%] bg-light-grayish-blue px-4 py-4 rounded-lg">
-            <button>
+            <button
+              onClick={() => {
+                if (numItems > 0) {
+                  setNumItems((num) => num - 1);
+                }
+              }}
+            >
               <img src={iconMinus} alt="" />
             </button>
-            <p>0</p>
-            <button>
+            <p>{numItems}</p>
+            <button onClick={() => setNumItems((num) => num + 1)}>
               <img src={iconPlus} alt="" />
             </button>
           </div>
